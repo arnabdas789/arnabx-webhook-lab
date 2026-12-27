@@ -1,8 +1,5 @@
-# Contributing to ArnabX Open-Source
+# Contributing
 
-Thank you for your interest in contributing!
-
-## How to Contribute
-1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
-2. Ensure all JSON, Python, and HTML files pass the automated CI Quality Guard.
-3. Submit a Pull Request describing your changes clearly.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feat/new-feature`)
+3. Commit your changes and open a Pull Request
