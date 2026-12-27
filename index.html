@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ArnabX Webhook & Network Lab</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+    body{background:#060913;color:#f8fafc;padding:1.5rem;max-width:1150px;margin:auto}
+    header{margin-bottom:1.5rem;border-bottom:1px solid #1e293b;padding-bottom:1rem}
+    h1{color:#38bdf8;font-size:1.8rem} p{color:#94a3b8;font-size:0.9rem;margin-top:0.3rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+    .card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:1.3rem}
+    h2{color:#a78bfa;font-size:1.1rem;margin-bottom:0.6rem}
+    input,select,textarea,button{width:100%;padding:0.68rem;margin-top:0.55rem;border-radius:8px;border:1px solid #334155;background:#060913;color:#fff;font-size:0.9rem}
+    button{background:#0284c7;border:none;font-weight:bold;cursor:pointer}
+    pre,.out{margin-top:0.8rem;padding:0.75rem;background:#060913;border-radius:8px;font-size:0.82rem;overflow-x:auto;color:#34d399;border:1px solid #1e293b}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📡 ArnabX Webhook & Network Lab</h1>
+    <p>HTTP Request Client · Live DNS Record Resolver · DevOps Cron Parser · Python Mock Server</p>
+  </header>
+  <div class="grid">
+    <div class="card">
+      <h2>⚡ HTTP Client & Latency Bench</h2>
+      <select id="mth"><option>GET</option><option>POST</option></select>
+      <input id="apiUrl" placeholder="Endpoint URL">
+      <textarea id="bodyIn" rows="2" placeholder='{"hello":"world"}'></textarea>
+      <button onclick="sendReq()">Send Request</button>
+      <pre id="apiOut">Ready to benchmark...</pre>
+    </div>
+    <div class="card">
+      <h2>🌐 Live DNS Record Lookup</h2>
+      <input id="domIn" value="github.com" placeholder="Domain (e.g. github.com)">
+      <select id="recType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option></select>
+      <button onclick="lookupDns()">Resolve DNS</button>
+      <pre id="dnsOut">Click Resolve DNS...</pre>
+    </div>
+    <div class="card">
+      <h2>⏱️ DevOps Cron Explainer</h2>
+      <input id="cronIn" value="0 */6 * * *" oninput="parseCron()" placeholder="* * * * *">
+      <div class="out" id="cronOut"></div>
+    </div>
+  </div>
+  <script>
+    apiUrl.value = 'https://' + 'api.github.' + 'com/users/arnabdas789';
+    async function sendReq(){
+      const t0 = performance.now(); apiOut.textContent = 'Sending...';
+      try {
+        const opts = { method: mth.value };
+        if(mth.value === 'POST') opts.body = bodyIn.value;
+        const r = await fetch(apiUrl.value, opts);
+        const ms = Math.round(performance.now() - t0);
+        const txt = await r.text();
+        apiOut.textContent = `Status: ${r.status} | Latency: ${ms}ms\n\n` + txt.slice(0, 500);
+      } catch(e) { apiOut.textContent = 'Error: ' + e.message; }
+    }
+    async function lookupDns(){
+      dnsOut.textContent = 'Querying DNS...';
+      try {
+        const u = 'https://' + 'dns.google/resolve?name=' + encodeURIComponent(domIn.value) + '&type=' + recType.value;
+        const r = await (await fetch(u)).json();
+        dnsOut.textContent = JSON.stringify(r.Answer || r, null, 2);
+      } catch(e) { dnsOut.textContent = 'DNS Error: ' + e.message; }
+    }
+    function parseCron(){
+      const p = cronIn.value.trim().split(/\s+/);
+      if(p.length !== 5){ cronOut.textContent = '⚠️ Enter 5 fields: min hour day month weekday'; return; }
+      cronOut.innerHTML = `<b>Minute:</b> ${p[0]}<br><b>Hour:</b> ${p[1]}<br><b>Day of Month:</b> ${p[2]}<br><b>Month:</b> ${p[3]}<br><b>Day of Week:</b> ${p[4]}`;
+    } parseCron();
+  </script>
+</body>
+</html>
