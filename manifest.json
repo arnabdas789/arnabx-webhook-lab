@@ -1,9 +1,8 @@
 {
-  "name": "ArnabX Webhook & Network Lab",
-  "short_name": "Webhook & Network Lab",
-  "description": "HTTP Latency Bench, DNS-over-HTTPS Resolver & Cron Parser",
-  "start_url": "./",
+  "name": "Webhook Lab",
+  "short_name": "Webhook Lab",
+  "start_url": ".",
   "display": "standalone",
-  "background_color": "#050811",
+  "background_color": "#0f172a",
   "theme_color": "#38bdf8"
 }
