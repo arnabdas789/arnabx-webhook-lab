@@ -1,0 +1,12 @@
+{
+  "repo": "arnabx-webhook-lab",
+  "owner": "arnabdas789",
+  "pass": 1,
+  "timestamp": "2027-01-02 14:02:11 IST",
+  "files": 21,
+  "lines": 245,
+  "python_ast_nodes": 4,
+  "js_functions": 7,
+  "security_warnings": 1,
+  "merkle_seal": "9DB3CDD295B0CD52"
+}
